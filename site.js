@@ -34,6 +34,9 @@ function card(p){
   const node=element("article");
   if(posted)node.className="done";
   node.append(element("small",(posted?"Vídeo postado · ":"")+showDate(p.savedAt)+" às "+p.savedAt.slice(11,16)),element("h2",p.name));
+  const tag=element("span",p.category);
+  tag.className="categoryTag";
+  node.append(tag);
   const metrics=element("dl");
   const aff=p.affiliates??(p.affiliatesLower==null?"—":p.affiliatesLower+"+");
   for(const [key,value] of [["Preço",real(p.priceMin)],["Comissão",real(p.commission)],["Vendas",p.sales??"—"],["Afiliados",aff]]){
@@ -59,7 +62,8 @@ function card(p){
 function render(){
   const day=$("date").value==="today"?today():$("date").value;
   const query=$("search").value.toLowerCase().trim();
-  const visible=items.filter(p=>(day==="all"||p.savedAt.startsWith(day))&&p.name.toLowerCase().includes(query));
+  const category=$("category").value;
+  const visible=items.filter(p=>(!category||p.category===category)&&(day==="all"||p.savedAt.startsWith(day))&&p.name.toLowerCase().includes(query));
   const rows=visible.filter(p=>done.has(p.id)===posted);
   for(const key of ["posted","pending"]){
     const active=(key==="posted")===posted;
@@ -89,6 +93,11 @@ async function refresh(){
     const data=await crypto.subtle.decrypt({name:"AES-GCM",iv:decode(payload.iv)},secret,decode(payload.data));
     const catalog=JSON.parse(new TextDecoder().decode(data));
     items=catalog.items.filter(p=>/^https:\/\/(?:[a-z0-9-]+\.)*shopee\.com\.br\//i.test(p.url));
+    for(const p of items)p.category ||= "Sem categoria";
+    const filter=$("category"),previous=filter.value;
+    const names=[...new Set(items.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    filter.replaceChildren(new Option("Todas as categorias",""),...names.map(name=>new Option(name,name)));
+    if(names.includes(previous))filter.value=previous;
     const date=$("date"),current=date.value;
     date.options.length=2;
     for(const day of new Set(items.map(p=>p.savedAt.slice(0,10)))){
@@ -104,7 +113,7 @@ async function refresh(){
     statusText(e.name==="OperationError"?"Link inválido. Leia novamente o QR Code do painel.":"Falha ao atualizar. Confira a conexão e tente novamente.",true);
   }finally{busy=false;$("refresh").disabled=false;}
 }
-$("search").oninput=$("date").onchange=render;
+$("search").oninput=$("date").onchange=$("category").onchange=render;
 $("posted").onclick=()=>{posted=true;render();};
 $("pending").onclick=()=>{posted=false;render();};
 $("refresh").onclick=refresh;

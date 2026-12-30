@@ -43,3 +43,7 @@ dd{font-weight:700}
 .done .actions button:last-child{background:var(--red)}
 footer,#empty{text-align:center;padding:22px 12px}
 @media(max-width:540px){dl{grid-template-columns:1fr 1fr}.actions button:last-child{width:100%}article{padding:15px}}
+
+#category{width:100%;max-width:100%;margin-bottom:10px}
+.categoryTag{display:inline-block;color:var(--green);background:#e6f6ef;border-radius:12px;font-size:13px;font-weight:600;padding:4px 10px;overflow-wrap:anywhere;max-width:100%}
+.done .categoryTag{color:var(--red);background:#ffe4e4}

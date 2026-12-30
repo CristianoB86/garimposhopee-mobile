@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Garimpo Shopee • Ofertas</title>
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="site.css?v=2">
+<script src="site.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="wrap brand"><span class="logo">G</span><div>Garimpo<span>Shopee</span></div>
@@ -30,6 +30,7 @@
 <button id="pending" aria-pressed="true">Pendentes <span>0</span></button>
 <button id="posted" aria-pressed="false">Vídeos postados <span>0</span></button>
 </nav>
+<select id="category" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
 <input id="search" type="search" placeholder="Buscar pelo nome do produto" aria-label="Buscar pelo nome do produto">
 <div id="cards"></div>
 <p id="empty" hidden></p>
