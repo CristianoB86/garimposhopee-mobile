@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#133b34">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Garimpo Shopee • Ofertas</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header><div class="wrap brand"><span class="logo">G</span><div>Garimpo<span>Shopee</span></div>
+<button id="refresh" hidden>Atualizar</button></div></header>
+<main class="wrap">
+<section id="locked">
+<svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+<circle cx="40" cy="40" r="40" fill="#e2f4eb" stroke="none"/><rect x="24" y="34" width="32" height="25" rx="5"/><path d="M30 34v-7a10 10 0 0 1 20 0v7M40 45v6"/><circle cx="40" cy="44" r="2"/></svg>
+<h1>Suas ofertas estão protegidas</h1>
+<p>Para abrir a lista no celular, leia o QR Code que aparece em <strong>Produtos encontrados → Acessar no celular</strong> no painel do computador.</p>
+<p>Também funciona pelo link privado gerado no painel. Guarde esse link só para você.</p>
+</section>
+<p id="status" role="status"></p>
+<section id="catalog" hidden>
+<div class="head"><h1>Minhas ofertas</h1>
+<select id="date" aria-label="Filtrar por dia"><option value="today">Hoje</option><option value="all">Todos os dias</option></select></div>
+<nav aria-label="Situação do vídeo">
+<button id="pending" aria-pressed="true">Pendentes <span>0</span></button>
+<button id="posted" aria-pressed="false">Vídeos postados <span>0</span></button>
+</nav>
+<input id="search" type="search" placeholder="Buscar pelo nome do produto" aria-label="Buscar pelo nome do produto">
+<div id="cards"></div>
+<p id="empty" hidden></p>
+<footer>As marcações de vídeo ficam salvas neste navegador. Use o mesmo navegador e preserve os dados do site.</footer>
+</section>
+<noscript>Ative o JavaScript para abrir as ofertas.</noscript>
+</main>
+</body>
+</html>
