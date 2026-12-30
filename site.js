@@ -30,6 +30,18 @@ function move(item){
   render();
   statusText(posted?"Produto devolvido aos pendentes.":"Produto movido para Vídeos postados.");
 }
+// Catálogos antigos podem chegar sem categoria até a próxima sincronização.
+function categoryFor(p){
+  const saved=(p.category||"").trim();
+  if(saved && (p.categoryManual || !/^(outros|sem categoria)$/i.test(saved)))return saved;
+  const title=p.name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/(\d)(?=[a-z])/g,"$1 ").replace(/[^a-z0-9]+/g," ").trim();
+  if(/\bpanelas? (?:(?!sem )\w+ ){0,4}pressao\b/.test(title))return "Panela de pressão";
+  if(/\bclimatizador(?:es)?\b/.test(title))return "Climatizador";
+  if(/\bfrigideiras?\b/.test(title))return "Frigideira";
+  if(/\b(panelas?|cacarolas?)\b/.test(title))return "Panela";
+  return "Outros";
+}
 function card(p){
   const node=element("article");
   if(posted)node.className="done";
@@ -93,7 +105,7 @@ async function refresh(){
     const data=await crypto.subtle.decrypt({name:"AES-GCM",iv:decode(payload.iv)},secret,decode(payload.data));
     const catalog=JSON.parse(new TextDecoder().decode(data));
     items=catalog.items.filter(p=>/^https:\/\/(?:[a-z0-9-]+\.)*shopee\.com\.br\//i.test(p.url));
-    for(const p of items)p.category ||= "Sem categoria";
+    for(const p of items)p.category=categoryFor(p);
     const filter=$("category"),previous=filter.value;
     const names=[...new Set(items.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     filter.replaceChildren(new Option("Todas as categorias",""),...names.map(name=>new Option(name,name)));
